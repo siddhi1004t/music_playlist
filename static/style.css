@@ -1,0 +1,97 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #1e3a8a;
+}
+
+h2 {
+  margin-top: 20px;
+  color: #111827;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  margin-left: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+input {
+  padding: 8px;
+  margin: 5px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.playlist-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  background: #f9fafb;
+}
+
+.playlist-card h3 {
+  margin: 0;
+  color: #111827;
+}
+
+.playlist-card p {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.songs {
+  margin-top: 10px;
+  padding-left: 15px;
+}
+
+.song-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.song-item button {
+  background: #ef4444;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.song-item button:hover {
+  background: #dc2626;
+}
+
+.add-song {
+  margin-top: 10px;
+}
+
+.add-song input {
+  margin-right: 5px;
+}
