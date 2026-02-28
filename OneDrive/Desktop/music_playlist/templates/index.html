@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Playlist Manager</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-5">
+    <h1 class="text-center mb-4">🎵 Music Playlist Manager</h1>
+
+    <!-- Add Playlist -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <form id="addPlaylistForm" method="POST" action="/add_playlist" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="playlistName" class="form-label">New Playlist Name</label>
+            <input type="text" class="form-control" id="playlistName" name="playlistName" required>
+          </div>
+          <div class="mb-3">
+            <label for="playlistImage" class="form-label">Playlist Cover Image (optional)</label>
+            <input type="file" class="form-control" id="playlistImage" name="playlistImage" accept="image/*">
+          </div>
+          <button type="submit" class="btn btn-primary">Add Playlist</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Playlist Cards -->
+    <div class="row" id="playlistsContainer">
+      {% for playlist in playlists %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if playlist.image %}
+          <img src="{{ url_for('static', filename='uploads/' + playlist.image) }}" class="card-img-top mb-2" alt="Playlist Image">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ playlist.name }}</h5>
+
+            <!-- Song List with Thumbnails -->
+            <ul class="list-group mb-3">
+              {% for song in playlist.songs %}
+              <li class="list-group-item d-flex align-items-center">
+                {% if song.image %}
+                <img src="{{ url_for('static', filename='uploads/' + song.image) }}" alt="Song Image" class="me-2" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
+                {% endif %}
+                {{ song.title }} - {{ song.artist }}
+              </li>
+              {% endfor %}
+            </ul>
+
+            <!-- Add Song Form with Image -->
+            <form method="POST" action="/add_song/{{ playlist._id }}" enctype="multipart/form-data">
+              <div class="mb-2">
+                <input type="text" class="form-control mb-1" name="title" placeholder="Song Title" required>
+                <input type="text" class="form-control mb-1" name="artist" placeholder="Artist Name" required>
+                <input type="file" class="form-control" name="songImage" accept="image/*">
+              </div>
+              <button type="submit" class="btn btn-success btn-sm">Add Song</button>
+            </form>
+
+            <!-- Shareable Link -->
+            <div class="mt-2">
+              <input type="text" class="form-control form-control-sm" value="{{ url_for('view_playlist', playlist_id=playlist._id, _external=True) }}" readonly>
+            </div>
+
+            <!-- Export Playlist -->
+            <div class="mt-2">
+              <a href="/export_playlist/{{ playlist._id }}" class="btn btn-info btn-sm">Export JSON</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Import Playlist -->
+    <div class="card mt-5">
+      <div class="card-body">
+        <h5 class="card-title">Import Playlist (JSON)</h5>
+        <form method="POST" action="/import_playlist" enctype="multipart/form-data">
+          <input type="file" name="file" class="form-control mb-3" accept=".json" required>
+          <button type="submit" class="btn btn-warning">Import Playlist</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
